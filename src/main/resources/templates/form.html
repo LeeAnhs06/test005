@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h2>Form</h2>
+
+<form th:action="@{/save}" th:object="${spacecraft}" method="post">
+
+    <input type="hidden" th:field="*{id}"/>
+
+    Name:
+    <input type="text" th:field="*{name}"/>
+    <p style="color:red" th:errors="*{name}"></p>
+
+    Series:
+    <input type="text" th:field="*{series}"/>
+    <p style="color:red" th:errors="*{series}"></p>
+
+    Date:
+    <input type="date" th:field="*{date}"/>
+    <p style="color:red" th:errors="*{date}"></p>
+
+    <button type="submit">Save</button>
+</form>
+
+</body>
+</html>
